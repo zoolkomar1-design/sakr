@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>موقع عمّك صقر - SAKR THE BEST</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #05050a;
+      --accent1: #6be4ff;
+      --accent2: #b36bff;
+      --text: #e9eef2;
+      --muted: #9da4ae;
+      --radius: 14px;
+      --gold: #ffca28;
+      --whatsapp: #25D366;
+      --telegram: #0088cc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0;
+      font-family: "Cairo", sans-serif;
+      color: var(--text);
+      background:
+        linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)),
+        url("wallpaperflare.com_wallpaper (14).jpg") no-repeat center center fixed;
+      background-size: cover;
+      overflow-x: hidden;
+    }
+    header {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 25px 40px;
+    }
+    .links a {
+      text-decoration: none;
+      color: var(--text);
+      background: rgba(255,255,255,0.05);
+      padding: 10px 16px;
+      border-radius: 12px;
+      margin-left: 10px;
+      font-weight: 700;
+      transition: 0.3s;
+    }
+    .links a:hover {
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      color: #05050a;
+    }
+    main {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px 30px 20px;
+      text-align: center;
+      background: rgba(0,0,0,0.35);
+      border-radius: var(--radius);
+      box-shadow: 0 0 20px rgba(0,0,0,0.4);
+    }
+    h1 { font-size: 34px; margin-bottom: 10px; }
+    p { color: var(--muted); font-size: 18px; line-height: 1.7; }
+
+    .videos { margin-top: 40px; text-align: right; }
+    .videos h2 { font-size: 28px; color: var(--accent1); margin-bottom: 15px; }
+    .video-list {
+      background: rgba(255,255,255,0.05);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 0 30px rgba(0,0,0,0.4);
+    }
+    .video-list a {
+      display: block;
+      color: var(--text);
+      text-decoration: none;
+      padding: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      transition: 0.3s;
+    }
+    .video-list a:hover {
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      color: #05050a;
+    }
+
+    /* قسم المشاريع */
+    .projects-section { margin-top: 30px; text-align: right; }
+
+    /* --- زخرفة العنوان الاحترافية --- */
+    .projects-heading {
+      position: relative;
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, rgba(107,228,255,0.08), rgba(179,107,255,0.06));
+      box-shadow: 0 6px 18px rgba(27,15,49,0.25);
+      margin: 8px auto 18px auto;
+      text-align: center;
+    }
+    .projects-heading h2 {
+      margin: 0;
+      font-size: 22px;
+      color: linear-gradient(90deg,var(--accent1),var(--accent2));
+      font-weight: 900;
+      letter-spacing: 1px;
+      position: relative;
+      z-index: 2;
+    }
+    /* زخرفة خلفية بسيطة (SVG) */
+    .projects-heading::before {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      background-image: radial-gradient(circle at 10% 20%, rgba(107,228,255,0.06), transparent 10%),
+                        radial-gradient(circle at 90% 80%, rgba(179,107,255,0.05), transparent 10%);
+      border-radius: 16px;
+      z-index: 1;
+      filter: blur(6px);
+      pointer-events: none;
+    }
+    .projects-heading .ornament {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 18px;
+      opacity: 0.95;
+      z-index: 3;
+    }
+    .projects-heading .ornament.right {
+      right: 12px; left: auto;
+      transform: translateY(-50%) rotate(12deg);
+    }
+
+    .projects-wrap {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .project-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      border-radius: 12px;
+      padding: 12px;
+      width: 240px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+      text-align: center;
+    }
+    .video-box {
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #000;
+      aspect-ratio: 9 / 16;
+    }
+    .video-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      cursor: pointer;
+      display: block;
+    }
+    .proj-title { font-weight: 800; margin-top: 10px; font-size: 15px; }
+    .proj-sub { color: var(--muted); font-size: 13px; margin: 8px 0; min-height: 36px; }
+    .price { font-weight: 800; margin: 8px 0; font-size: 14px; color: var(--accent1); line-height:1.2; }
+    .proj-actions {
+      display:flex;
+      gap:8px;
+      justify-content:center;
+      margin-top:8px;
+    }
+    .btn {
+      border: none;
+      padding: 8px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      transition: 0.2s;
+    }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(0,0,0,0.5); }
+    .btn-buy { background: linear-gradient(90deg, var(--accent1), var(--accent2)); color: #05050a; }
+
+    footer { margin-top: 40px; color: var(--muted); text-align: center; padding-bottom: 30px; font-size: 15px; }
+
+    /* مشغل الفيديو المنبثق */
+    .video-popup {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10,10,20,0.75);
+      backdrop-filter: blur(6px);
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+    .video-popup.active { display: flex; opacity: 1; animation: zoomIn 0.28s ease; }
+
+    @keyframes zoomIn {
+      from { transform: scale(0.97); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .popup-content {
+      position: relative;
+      max-width: 480px;
+      width: 92%;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 0 25px rgba(0,0,0,0.5);
+      background: linear-gradient(180deg, rgba(8,6,12,0.98), rgba(12,10,18,0.98));
+    }
+    .popup-content video {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: #000;
+    }
+    .popup-controls {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 12px;
+      background: rgba(0,0,0,0.38);
+      padding: 8px 14px;
+      border-radius: 12px;
+    }
+    .popup-btn {
+      background: rgba(255,255,255,0.08);
+      border: none;
+      color: var(--text);
+      font-size: 18px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+    .popup-btn:hover { background: linear-gradient(90deg,var(--accent1),var(--accent2)); color:#05050a; transform: translateY(-2px); }
+    .popup-close {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(255,255,255,0.12);
+      border: none;
+      color: #fff;
+      font-size: 20px;
+      padding: 6px 10px;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: 0.18s;
+      z-index: 3;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.5);
+    }
+    .popup-close:hover { background: rgba(255,255,255,0.28); color: #05050a; transform: scale(1.03); }
+
+    /* مودال الشراء المزخرف */
+    .buy-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(5,5,8,0.55);
+      backdrop-filter: blur(4px);
+      z-index: 10010;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .buy-modal-backdrop.active { display:flex; }
+
+    .buy-modal {
+      width: 420px;
+      max-width: 96%;
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(6,6,10,0.98), rgba(12,8,20,0.98));
+      padding: 18px;
+      box-shadow: 0 18px 60px rgba(11,8,30,0.6);
+      text-align: center;
+      color: var(--text);
+      position: relative;
+    }
+    .buy-modal h3 {
+      margin: 6px 0 8px 0;
+      font-size: 20px;
+      letter-spacing: 0.6px;
+    }
+    .buy-modal p { color: var(--muted); margin: 0 0 14px 0; font-size: 14px; }
+
+    .buy-buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .buy-btn {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 800;
+      color: #042;
+      min-width: 160px;
+      justify-content: center;
+      text-decoration: none;
+    }
+    .buy-btn svg { filter: drop-shadow(0 6px 18px rgba(0,0,0,0.25)); }
+
+    .buy-whatsapp {
+      background: linear-gradient(90deg, #28d07a, #14c95d);
+      color: #042;
+    }
+    .buy-telegram {
+      background: linear-gradient(90deg, #55bdf3, #0a96e0);
+      color: #042;
+    }
+
+    .buy-modal .close-buy {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(255,255,255,0.08);
+      border: none;
+      padding: 6px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    @media (max-width:520px){
+      .popup-content { max-width: 96%; width: 96%; }
+      .buy-btn { min-width: 45%; padding: 10px; }
+      .projects-heading h2 { font-size: 18px; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="links">
+      <a href="https://tiktok.com/@sakr_top_1_free_fire" target="_blank">🎥 تيك توك</a>
+      <a href="https://t.me/SAKR_THE_BEST" target="_blank">💬 تليجرام</a>
+    </div>
+  </header>
+
+  <main>
+    <h1>ازيك يا صاحبي 👋</h1>
+    <p>أهلاً بيك في موقع <strong>عمك صقر</strong> 😎  
+      هنا هتلاقي أحلى شغل تصميم لفري فاير معمول بإيدي،  
+      كل الفيديوهات معمولة على <strong>Alight Motion</strong> و <strong>Node Video</strong> و <strong>Blender</strong> و <strong>After Effects</strong>،  
+      يعني الشغل هنا كله جامد ومفيش زيه 💪🔥  
+      يلا شوف بنفسك شغلي و قولي رأيك 😉
+    </p>
+
+    <div class="videos">
+      <h2>🎬 من اقوى فيديوهات عمك صقر 🔥</h2>
+      <div class="video-list">
+        <a href="https://vt.tiktok.com/ZSygy3CRu/" target="_blank">🔥 فيديو رقم 1 - تعبت عليه يومين + الفيديو كلو كرومات تقريبا</a>
+        <a href="https://vt.tiktok.com/ZSygfuTBq/" target="_blank">⚡ فيديو رقم 2 - الفيديو الي عملتو بمناسبة عيد ميلادي في 2024 اعدت عليه شهر تقريبا</a>
+        <a href="https://vt.tiktok.com/ZSygfhT3S/" target="_blank">💥 فيديو رقم 3 - من اكتر الفيديوهات الي تعبت على مقدمتها بنود فيديو</a>
+        <a href="https://vt.tiktok.com/ZSypu9JB6/" target="_blank">🚀 فيديو رقم 4 - من احسن فيديوهات الانميشن الي عملتها</a>
+        <a href="https://vt.tiktok.com/ZSypuVgnJ/" target="_blank">🎯 فيديو رقم 5 - من احسن فيديوهات الانميشن و ال VFX الي عملتها</a>
+        <a href="https://vt.tiktok.com/ZSypuU5Ly/" target="_blank">🔥 فيديو رقم 6 - فيديو انميشن الغنى معا الفراشات</a>
+      </div>
+    </div>
+
+    <div class="projects-section">
+      <!-- زخرفة العنوان -->
+      <div class="projects-heading" role="heading" aria-level="2">
+        <h2>🎞️ مشاريع Alight motion لفيديوهات كاملة 😍🔥 </h2>
+      </div>
+
+      <div class="projects-wrap">
+        <div class="project-card" data-title="مشروع فيديو مدير كامل بدون سيسي 🔥">
+          <div class="video-box">
+            <video src="MoudirVideo.mp4" autoplay muted loop playsinline></video>
+          </div>
+          <div class="proj-title">مشروع فيديو مدير كامل بدون سيسي 🔥</div>
+          <div class="proj-sub">الفيديو جاب أكتر من 500 لايك وحقق أكثر من 4600 مشاهدة على التيك توك.</div>
+          <div class="price">السعر: 100 نجمة تيليجرام<br><span style="font-weight:700;color:var(--muted);font-size:13px;">يعادل 200 جوهرة فري فاير</span></div>
+          <div class="proj-actions">
+            <button class="btn" onclick="openExternalTikTok('https://www.tiktok.com/@v.moution/video/7549885477818567954?is_from_webapp=1&sender_device=pc')">🔗 شوف الفيديو على تيك توك</button>
+            <!-- نوّعت هنا: الزر دلوقتي يستدعي مودال الشراء المزخرف -->
+            <button class="btn btn-buy" onclick="openBuyModalFromCard(this)">🛒 شراء المشروع</button>
+          </div>
+        </div>
+
+        <!-- ****************** المربع المضاف بجانب المشروع الأصلي - لم تطمس أي كود آخر ****************** -->
+        <div class="project-card" data-title="مشروع فيديو You are my lady كامل 🔥">
+          <div class="video-box">
+            <video src="MyLady.mp4" autoplay muted loop playsinline></video>
+          </div>
+          <div class="proj-title">مشروع فيديو You are my lady كامل 🔥</div>
+          <div class="proj-sub">المشروع جاب أكثر من 400 لايك و 2000 مشاهدة على التيك توك.</div>
+          <div class="price">السعر: 100 نجمة تيليجرام<br><span style="font-weight:700;color:var(--muted);font-size:13px;">يعادل 200 جوهرة فري فاير</span></div>
+          <div class="proj-actions">
+            <button class="btn" onclick="openExternalTikTok('https://www.tiktok.com/@sakr_top_1_free_fire/video/7546272244528631048?is_from_webapp=1&sender_device=pc&web_id=7556965811215844920')">🔗 شوف الفيديو على تيك توك</button>
+            <button class="btn btn-buy" onclick="openBuyModalFromCard(this)">🛒 شراء المشروع</button>
+          </div>
+        </div>
+        <!-- ****************** نهاية الإضافة ****************** -->
+
+      </div>
+    </div>
+
+    <footer>
+      متنساش تتابعني على 
+      <a href="https://tiktok.com/@sakr_top_1_free_fire" target="_blank" style="color:var(--accent1);text-decoration:none;">تيك توك</a>  
+      و 
+      <a href="https://t.me/SAKR_THE_BEST" target="_blank" style="color:var(--accent2);text-decoration:none;">تليجرام</a>  
+      علشان تشوف الجديد أول بأول 😉🔥  
+    </footer>
+  </main>
+
+  <!-- مشغل الفيديو -->
+  <div class="video-popup" id="videoPopup" aria-hidden="true">
+    <div class="popup-content" role="dialog" aria-modal="true">
+      <button class="popup-close" aria-label="إغلاق المشغل">×</button>
+      <video id="popupVideo" playsinline></video>
+      <div class="popup-controls" role="group" aria-label="عناصر تحكم الفيديو">
+        <button class="popup-btn" onclick="togglePlay()" aria-label="تشغيل/إيقاف">⏯️</button>
+        <button class="popup-btn" onclick="toggleMute()" aria-label="كتم/تشغيل الصوت">🔊/🔇</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال الشراء المزخرف -->
+  <div class="buy-modal-backdrop" id="buyModalBackdrop" aria-hidden="true">
+    <div class="buy-modal" role="dialog" aria-modal="true" aria-labelledby="buyTitle">
+      <button class="close-buy" aria-label="إغلاق" id="closeBuyBtn">×</button>
+      <h3 id="buyTitle">شراء المشروع</h3>
+      <p id="buySubtitle">اختار طريقة التواصل اللي تريحك — الرسالة هتتبعت جاهزة باسم المشروع.</p>
+
+      <div style="font-size:13px;color:var(--muted);margin-bottom:8px;">هتتواصل مع: <strong>@SAKR_TOP_1_ON_TikTok</strong> أو واتس: <strong>+20 106 084 0405</strong></div>
+
+      <div class="buy-buttons">
+        <a id="whatsBtn" class="buy-btn buy-whatsapp" href="#" target="_blank" rel="noopener noreferrer">
+          <!-- أيقونة واتساب صغيرة -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20.52 3.48C18.28 1.24 15.14 0 11.87 0 5.42 0 .13 5.29 .13 11.74c0 2.07.54 4.08 1.57 5.86L0 24l6.66-1.74c1.7.94 3.6 1.43 5.5 1.43 6.45 0 11.74-5.29 11.74-11.74 0-3.27-1.24-6.41-3.13-8.47z" fill="#fff" opacity="0.06"/>
+            <path d="M17.21 14.49c-.31-.16-1.85-.91-2.13-1.01-.28-.11-.48-.16-.69.16-.21.31-.81 1.01-1 .1-.18-.91-.69-1.02-.99-1.03-.28-.01-.61-.01-.94-.01-.32 0-.83.12-1.27.57-.44.45-1.65 1.61-1.65 3.93 0 2.32 1.69 3.94 2.3 4.24.61.31 2.11.48 3.41.41 1.3-.08 3.6-1.47 4.11-2.9.51-1.43.51-2.65.36-2.9-.15-.26-.48-.37-.78-.53z" fill="#fff"/>
+          </svg>
+          تواصل واتساب
+        </a>
+
+        <a id="teleBtn" class="buy-btn buy-telegram" href="#" target="_blank" rel="noopener noreferrer">
+          <!-- أيقونة تليجرام صغيرة -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 4.56L20.2 19.06c-.35 1.5-1.29 1.86-2.64 1.16L12.89 17l-2.06 2.03c-.23.23-.41.41-.83.41l.3-4.24L18.92 6.3c.2-.19-.02-.3-.31-.11L6.64 13.1 1.35 11.42C-.02 11.03-.02 9.77 1.46 8.96L22.54 2.06c1.4-.61 2.6.21 1.46 2.5z" fill="#fff" opacity="0.08"/>
+            <path d="M4.9 12.7l12.18-6.16-8.54 8.08-2.82-1.92z" fill="#fff"/>
+          </svg>
+          تواصل تليجرام
+        </a>
+      </div>
+      <div style="margin-top:12px;color:var(--muted);font-size:13px;">
+        بعد الضغط على أي زر هيفتحلك المحادثة مع رسالة جاهزة بتحتوي اسم المشروع.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ---------- مشغل الفيديو (باقي التعديلات كما طلبت سابقاً) ---------- */
+    const popup = document.getElementById('videoPopup');
+    const popupVideo = document.getElementById('popupVideo');
+    let sourceVideo = null;
+
+    document.querySelectorAll('.video-box video').forEach(video => {
+      video.addEventListener('click', () => {
+        sourceVideo = video;
+        // فتح المودال
+        popup.classList.add('active');
+        popup.setAttribute('aria-hidden', 'false');
+
+        // إعداد فيديو البوب اب
+        popupVideo.src = video.currentSrc || video.src || '';
+        popupVideo.currentTime = 0;
+        popupVideo.muted = false;
+
+        const playPromise = popupVideo.play();
+        if (playPromise && playPromise.catch) {
+          playPromise.catch(e => {
+            console.warn('Autoplay blocked, waiting for user interaction', e);
+          });
+        }
+
+        // ضمّن أن الفيديو المصغّر يكتم حتى لا يتداخل الصوتان
+        try { sourceVideo.muted = true; } catch(e){ }
+      });
+    });
+
+    function closePopup() {
+      popup.classList.remove('active');
+      popup.setAttribute('aria-hidden', 'true');
+
+      try {
+        popupVideo.pause();
+        popupVideo.removeAttribute('src');
+        popupVideo.load();
+      } catch (e) {
+        console.warn('Error resetting popup video:', e);
+      }
+
+      if (sourceVideo) {
+        try {
+          sourceVideo.muted = true;
+          sourceVideo.loop = true;
+          sourceVideo.play().catch(()=>{});
+        } catch(e){}
+        sourceVideo = null;
+      }
+    }
+
+    popup.addEventListener('click', e => {
+      if (e.target === popup) closePopup();
+    });
+    document.querySelectorAll('.popup-close').forEach(btn => {
+      btn.addEventListener('click', closePopup);
+    });
+
+    function togglePlay() {
+      if (popupVideo.paused) popupVideo.play();
+      else popupVideo.pause();
+    }
+
+    function toggleMute() {
+      popupVideo.muted = !popupVideo.muted;
+    }
+
+    /* ---------- مودال الشراء المزخرف ---------- */
+    const buyBackdrop = document.getElementById('buyModalBackdrop');
+    const whatsBtn = document.getElementById('whatsBtn');
+    const teleBtn = document.getElementById('teleBtn');
+    const closeBuyBtn = document.getElementById('closeBuyBtn');
+    const buyTitle = document.getElementById('buyTitle');
+    const buySubtitle = document.getElementById('buySubtitle');
+
+    // استخدمت رقمك المحدث هنا للتأكد
+    const whatsappNumber = '201060840405'; // بدون +
+    const telegramUser = 'SAKR_TOP_1_ON_TikTok';
+
+    // فتح روابط تيك توك في نافذة جديدة بطريقة آمنة
+    function openExternalTikTok(url){
+      window.open(url, '_blank', 'noopener');
+    }
+
+    // تفتح المودال من زر الكارد (نستخدم هذا السلوك بدل confirm)
+    function openBuyModalFromCard(btnEl) {
+      // نطلع اسم المشروع من الكارد القريبة
+      const card = btnEl.closest('.project-card');
+      const title = card?.getAttribute('data-title') || card?.querySelector('.proj-title')?.innerText || 'مشروع';
+      openBuyModal(title);
+    }
+
+    function openBuyModal(title) {
+      // اضبط النص في المودال
+      buyTitle.innerText = 'عايز تشتري — ' + title;
+      buySubtitle.innerText = 'اختر واتساب أو تليجرام وهتتبعت رسالة جاهزة باسم المشروع.';
+      buyBackdrop.classList.add('active');
+      buyBackdrop.setAttribute('aria-hidden', 'false');
+
+      // رسائل جاهزة
+      const msg = 'أنا عايز اشتري الفيديو: ' + title;
+
+      // روابط جاهزة
+      const waLink = 'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent(msg);
+      const tgLink = 'https://t.me/' + telegramUser + '?text=' + encodeURIComponent(msg);
+
+      // ضبط أزرار (href)
+      whatsBtn.setAttribute('href', waLink);
+      teleBtn.setAttribute('href', tgLink);
+    }
+
+    // اغلاق المودال
+    function closeBuyModal() {
+      buyBackdrop.classList.remove('active');
+      buyBackdrop.setAttribute('aria-hidden', 'true');
+      // نفضّل تنظيف روابط الأزرار
+      whatsBtn.setAttribute('href', '#');
+      teleBtn.setAttribute('href', '#');
+    }
+
+    // ايفنت زر اغلاق المودال
+    closeBuyBtn.addEventListener('click', closeBuyModal);
+
+    // اغلاق لما يضغط برا
+    buyBackdrop.addEventListener('click', (e) => {
+      if (e.target === buyBackdrop) closeBuyModal();
+    });
+
+    // لو المستخدم ضغط على أي زر واتساب/تليجرام، نخلي المودال يقفل بعد فتح الرابط (ليست ضرورية، لكن مريحة)
+    whatsBtn.addEventListener('click', (e) => {
+      // فتح الرابط في نافذة جديدة يدوياً في بعض المتصفحات يفضل استخدام window.open قبل الإغلاق
+      const href = whatsBtn.getAttribute('href');
+      if(href && href !== '#'){
+        // نفتح الرابط ثم نقفل المودال
+        window.open(href, '_blank', 'noopener');
+        setTimeout(closeBuyModal, 400);
+        // نمنع التتابع الافتراضي (حتى لا يحدث سلوك مزدوج)
+        e.preventDefault();
+      }
+    });
+    teleBtn.addEventListener('click', (e) => {
+      const href = teleBtn.getAttribute('href');
+      if(href && href !== '#'){
+        window.open(href, '_blank', 'noopener');
+        setTimeout(closeBuyModal, 400);
+        e.preventDefault();
+      }
+    });
+
+    /* -------------------------------------------------- */
+  </script>
+</body>
+</html>
